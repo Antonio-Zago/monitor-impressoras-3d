@@ -1,0 +1,21 @@
+# Abra no Visual Studio, Rider ou VS Code (extensão REST Client) e clique em "Send request".
+@api = http://localhost:8080
+@id = cole-aqui-o-id-de-uma-impressora
+
+### Saúde da API e do banco
+GET {{api}}/health
+
+### Listar impressoras
+GET {{api}}/impressoras
+
+### Cadastrar impressora
+POST {{api}}/impressoras
+Content-Type: application/json
+
+{ "nome": "AD5X", "modelo": "Flashforge AD5X" }
+
+### Última leitura
+GET {{api}}/impressoras/{{id}}/leituras/ultima
+
+### Últimas 10 leituras
+GET {{api}}/impressoras/{{id}}/leituras?limite=10

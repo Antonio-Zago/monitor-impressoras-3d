@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MonitorImpressoras.Api/MonitorImpressoras.Api.csproj" />
+    <Project Path="src/MonitorImpressoras.Simulador/MonitorImpressoras.Simulador.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MonitorImpressoras.Testes/MonitorImpressoras.Testes.csproj" />
+  </Folder>
+</Solution>
