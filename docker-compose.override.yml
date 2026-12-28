@@ -1,0 +1,10 @@
+services:
+  monitorimpressoras.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+
+  monitorimpressoras.simulador:
+    environment:
+      - DOTNET_ENVIRONMENT=Development
+

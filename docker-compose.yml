@@ -1,0 +1,36 @@
+services:
+  monitorimpressoras.api:
+    image: ${DOCKER_REGISTRY-}monitorimpressorasapi
+    depends_on:
+      - banco
+    build:
+      context: .
+      dockerfile: src/MonitorImpressoras.Api/Dockerfile
+    environment:
+      ConnectionStrings__Monitor: "Host=banco;Database=monitor;Username=monitor;Password=${POSTGRES_PASSWORD:?defina no .env}"
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  monitorimpressoras.simulador:
+    image: ${DOCKER_REGISTRY-}monitorimpressorassimulador
+    environment:
+      Simulador__ApiUrl: http://monitorimpressoras.api:8080/
+    depends_on:
+      - monitorimpressoras.api
+    build:
+      context: .
+      dockerfile: src/MonitorImpressoras.Simulador/Dockerfile
+
+  banco:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+      POSTGRES_DB: monitor
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+
+volumes:
+  dados-banco:
